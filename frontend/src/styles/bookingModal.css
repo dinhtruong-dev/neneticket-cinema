@@ -1,0 +1,247 @@
+/* =========================
+   MODAL OVERLAY
+========================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px); /* Thêm hiệu ứng mờ nền */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* =========================
+   MODAL CONTENT
+========================= */
+.modal-content {
+  background: #ffffff;
+  color: #333;
+  width: 90%;
+  max-width: 900px;
+  height: 85vh;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 28px;
+  border: none;
+  background: #f0f0f0;
+  cursor: pointer;
+  color: #666;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #fff;
+  background: #ff4d4f;
+  transform: rotate(90deg);
+}
+
+/* =========================
+   TITLE
+========================= */
+.movie-title-booking {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 24px;
+  padding-right: 50px;
+  color: #111;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+
+
+.date-picker {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eaeaea;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar cho Date Picker */
+.date-picker::-webkit-scrollbar { height: 6px; }
+.date-picker::-webkit-scrollbar-track { background: transparent; }
+.date-picker::-webkit-scrollbar-thumb { background: #e0e0e0; border-radius: 10px; }
+.date-picker::-webkit-scrollbar-thumb:hover { background: #ccc; }
+
+.date-item {
+  min-width: 75px;
+  text-align: center;
+  cursor: pointer;
+  padding: 12px 8px;
+  border-radius: 12px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #f8f9fa;
+  border: 1px solid transparent;
+  color: #555;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+}
+
+.date-item:hover {
+  background: #fff0f0;
+  transform: translateY(-2px);
+}
+
+.date-item.active {
+  background: #ccc;
+  border-color: #ccc;
+  color: #eb6262;
+}
+
+.date-weekday { font-size: 13px; font-weight: 600; text-transform: uppercase; }
+.date-day { font-size: 22px; font-weight: 800; line-height: 1; }
+.date-month { font-size: 11px; font-weight: 500; }
+
+
+.city-picker {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eaeaea;
+  flex-wrap: wrap;
+}
+
+.city-picker button {
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  padding: 8px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  color: #444;
+}
+
+.city-picker button:hover {
+  border-color: #ff4d4f;
+  color: #ff4d4f;
+}
+
+.city-picker button.active {
+  background: #ff4d4f;
+  border-color: #ff4d4f;
+  color: #fff;
+}
+
+/* =========================
+   CINEMA LIST
+========================= */
+.cinema-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 12px;
+}
+
+/* Custom Scrollbar cho phần chọn rạp */
+.cinema-list::-webkit-scrollbar { width: 6px; }
+.cinema-list::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+.cinema-list::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 10px; }
+.cinema-list::-webkit-scrollbar-thumb:hover { background: #ff4d4f; }
+
+.cinema-group { margin-bottom: 25px; }
+
+.cinema-chain {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #222;
+}
+
+.cinema-branch {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #eaeaea;
+  transition: 0.2s;
+}
+
+.cinema-branch:hover {
+  background: #fff;
+  border-color: #ff4d4f;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.branch-name { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 4px; }
+.branch-address { font-size: 13px; color: #777; margin-bottom: 16px; }
+
+.times { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.time-btn {
+  padding: 10px 16px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+.time-btn:hover {
+  background: #fff0f0;
+  color: #ff4d4f;
+  border-color: #ff4d4f;
+}
+
+.no-showtime { font-size: 14px; color: #aaa; font-style: italic; }
+.empty-state { text-align: center; padding: 50px 20px; color: #888; font-size: 16px; }
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .modal-content { width: 100%; height: 100vh; border-radius: 0; padding: 20px; }
+  .close-btn { top: 15px; right: 15px; }
+  .date-item { min-width: 65px; }
+  .time-btn { flex: 1; text-align: center; min-width: 45%; } 
+}

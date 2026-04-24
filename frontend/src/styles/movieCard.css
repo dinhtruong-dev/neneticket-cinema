@@ -1,0 +1,431 @@
+/* Movie Card Styles - Nhẹ nhàng & Hiện đại - Bản thu nhỏ */
+
+.movie-card {
+    background: #1e1e2e;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    border-color: rgba(255, 107, 107, 0.3);
+}
+
+/* Poster Wrapper */
+.poster-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 140%; /* Tỉ lệ 5:7 cho poster đẹp */
+    overflow: hidden;
+    background: #0a0a0f;
+}
+
+.movie-poster {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.movie-card:hover .movie-poster {
+    transform: scale(1.05);
+}
+
+/* Overlay khi hover */
+.poster-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.movie-card:hover .poster-overlay {
+    opacity: 1;
+}
+
+/* Nút trailer */
+.btn-trailer {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-trailer:hover {
+    background: rgba(255, 107, 107, 0.8);
+    border-color: #ff6b6b;
+    transform: scale(1.05);
+}
+
+/* Thông tin phim */
+.movie-info {
+    padding: 12px;
+    background: #1e1e2e;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.movie-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    min-height: 40px;
+}
+
+/* Meta info */
+.movie-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.movie-meta p {
+    font-size: 11px;
+    color: #a0a0b0;
+    margin: 0;
+}
+
+.movie-meta .release-date {
+    color: #ffb347;
+}
+
+/* Nút đặt vé */
+.btn-booking {
+    width: 100%;
+    padding: 8px 0;
+    margin-top: 6px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-booking:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+    letter-spacing: 1px;
+}
+
+.btn-booking:active {
+    transform: translateY(0);
+}
+
+/* Responsive cho Grid (Movies page & Home) */
+
+/* Grid container styles (thu nhỏ width) */
+.movie-grid-container {
+    padding: 30px 0;
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+    padding-left: 12px;
+    border-left: 3px solid #ff6b6b;
+    letter-spacing: 1px;
+}
+
+.movie-grid, .movies-grid {
+    display: grid;
+    gap: 20px;
+}
+
+/* Màn hình lớn */
+@media (min-width: 1400px) {
+    .movies-grid, .movie-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 20px;
+    }
+    
+    .movie-grid-container {
+        max-width: 1300px;
+    }
+}
+
+/* Desktop */
+@media (max-width: 1200px) {
+    .movies-grid, .movie-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+    }
+    
+    .movie-title {
+        font-size: 14px;
+    }
+    
+    .movie-info {
+        padding: 10px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .movies-grid, .movie-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+    
+    .movie-info {
+        padding: 10px;
+    }
+    
+    .movie-title {
+        font-size: 14px;
+        min-height: 38px;
+    }
+    
+    .movie-meta p {
+        font-size: 10px;
+    }
+    
+    .btn-booking {
+        font-size: 10px;
+        padding: 6px 0;
+    }
+    
+    .grid-title {
+        font-size: 22px;
+    }
+}
+
+/* Mobile lớn */
+@media (max-width: 768px) {
+    .movies-grid, .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+    
+    .movie-info {
+        padding: 10px;
+    }
+    
+    .movie-title {
+        font-size: 13px;
+        min-height: 36px;
+    }
+    
+    .movie-meta p {
+        font-size: 10px;
+    }
+    
+    .btn-booking {
+        font-size: 10px;
+        padding: 6px 0;
+    }
+    
+    .btn-trailer {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+    
+    .movie-grid-container {
+        width: 95%;
+        padding: 20px 0;
+    }
+    
+    .grid-title {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+}
+
+/* Mobile nhỏ */
+@media (max-width: 480px) {
+    .movies-grid, .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .movie-info {
+        padding: 8px;
+    }
+    
+    .movie-title {
+        font-size: 12px;
+        min-height: 32px;
+    }
+    
+    .movie-meta p {
+        font-size: 9px;
+    }
+    
+    .movie-meta {
+        gap: 3px;
+    }
+    
+    .btn-booking {
+        font-size: 9px;
+        padding: 5px 0;
+        margin-top: 5px;
+    }
+    
+    .grid-title {
+        font-size: 18px;
+        margin-bottom: 12px;
+        padding-left: 10px;
+    }
+}
+
+/* Animation nhẹ khi load */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.movie-card {
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+
+/* Trailer Modal Styles */
+.trailer-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+.trailer-modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 1000px;
+  height: 70vh;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: scaleIn 0.3s ease;
+}
+
+.trailer-modal-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+}
+
+.trailer-modal-close:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.1);
+}
+
+.trailer-modal-content iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive cho trailer modal */
+@media (max-width: 768px) {
+  .trailer-modal-content {
+    width: 95%;
+    height: 50vh;
+  }
+  
+  .trailer-modal-close {
+    top: -35px;
+    font-size: 24px;
+    width: 35px;
+    height: 35px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trailer-modal-content {
+    height: 40vh;
+  }
+  
+  .trailer-modal-close {
+    top: -30px;
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+  }
+}

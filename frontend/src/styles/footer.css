@@ -1,0 +1,54 @@
+.footer {
+    background-color: #070a13; /* Đậm hơn màu nền Home một chút để phân biệt */
+    color: #a0a0a0;
+    padding: 60px 0 20px 0;
+    border-top: 1px solid #161d2f;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    flex-wrap: wrap;
+    gap: 100px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-logo {
+    color: #ff4d4d;
+    margin-bottom: 20px;
+}
+.footer-logo span { color: white; }
+
+.footer-section h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a:hover {
+    color: #00f2ea;
+    transition: 0.3s;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #161d2f;
+    font-size: 14px;
+}

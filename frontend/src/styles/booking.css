@@ -1,0 +1,377 @@
+/* =========================
+   CONTAINER & HEADER
+========================= */
+.seat-page-container {
+  background: #fdfcf0; /* Nền vàng nhạt giống trang đặt vé truyền thống */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+}
+
+.seat-header {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.seat-header h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.booking-info-top {
+  background: #e8e6d1; /* Nền dải thông tin dưới header */
+  color: #333;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: left;
+  padding-left: 20px;
+  border-bottom: 2px solid #ccc;
+}
+
+.booking-info-top p {
+  margin: 4px 0;
+}
+
+/* =========================
+   SCREEN INDICATOR (MÀN HÌNH)
+========================= */
+.seat-content {
+  flex: 1;
+  padding: 30px 20px 120px 20px; /* Chừa không gian cho thanh bottom bar */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.screen-indicator {
+  text-align: center;
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 50px;
+}
+
+.screen-indicator span {
+  font-size: 24px;
+  font-weight: bold;
+  color: #999;
+  letter-spacing: 5px;
+}
+
+.screen-line {
+  height: 40px;
+  border-top: 5px solid #ccc;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0; /* Tạo độ cong cho màn hình */
+  margin-top: 10px;
+  position: relative;
+}
+
+/* Hiệu ứng bóng mờ hắt sáng từ màn hình */
+.screen-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.05), transparent);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* =========================
+   SEAT GRID (LƯỚI GHẾ)
+========================= */
+.seat-grid-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  width: 100%;
+  overflow-x: auto; /* Cho phép cuộn ngang trên màn hình nhỏ */
+  padding-bottom: 10px;
+}
+
+.seat-grid {
+  display: grid;
+  gap: 6px; /* Khoảng cách giữa các ghế */
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.seat-item {
+  width: 28px;
+  height: 28px;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  transition: all 0.2s ease;
+  border-radius: 3px;
+}
+
+/* =========================
+   PHÂN LOẠI GHẾ
+========================= */
+/* Ghế Thường (Viền xanh lá) */
+.seat-item.standard {
+  border: 1.5px solid #4CAF50;
+  color: #4CAF50;
+}
+
+/* Ghế VIP (Viền đỏ) */
+.seat-item.vip {
+  border: 1.5px solid #F44336;
+  color: #F44336;
+}
+
+/* Ghế Sweetbox (Nền hồng đậm, to hơn) */
+.seat-item.sweetbox {
+  background: #E91E63;
+  border: 1.5px solid #E91E63;
+  color: #fff;
+  width: 38px; /* Rộng hơn ghế thường */
+  border-radius: 6px 6px 0 0; /* Bo góc giống ghế đôi */
+}
+
+/* =========================
+   TRẠNG THÁI GHẾ
+========================= */
+.seat-item:hover:not(.booked) {
+  opacity: 0.6;
+  transform: scale(1.1);
+}
+
+/* Ghế đã chọn (Nền đỏ) */
+.seat-item.selected {
+  background: #F44336 !important;
+  color: #fff !important;
+  border-color: #F44336 !important;
+}
+
+.seat-item.sweetbox.selected {
+  background: #D81B60 !important; /* Đổi màu hồng đậm hơn khi chọn sweetbox */
+  border-color: #D81B60 !important;
+}
+
+/* Ghế đã bán (Nền xám, dấu X) */
+.seat-item.booked {
+  background: #bbb !important;
+  color: #fff !important;
+  border-color: #bbb !important;
+  cursor: not-allowed;
+  position: relative;
+}
+
+.seat-item.booked::after {
+  content: 'X';
+  position: absolute;
+  font-size: 14px;
+  color: #fff;
+  opacity: 0.8;
+}
+
+/* =========================
+   LEGEND (CHÚ THÍCH)
+========================= */
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 15px 25px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: bold;
+  gap: 8px;
+  color: #555;
+}
+
+.box {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+}
+.box.booked { background: #bbb; position: relative; }
+.box.booked::after { content: 'x'; color: white; position: absolute; top: -2px; left: 5px; font-size: 12px; }
+.box.selected { background: #F44336; }
+.box.standard { border: 1.5px solid #4CAF50; background: #fff; }
+.box.vip { border: 1.5px solid #F44336; background: #fff; }
+.box.sweetbox { background: #E91E63; width: 24px; border-radius: 4px 4px 0 0; }
+
+/* =========================
+   BOTTOM ACTION BAR (THANH THANH TOÁN)
+========================= */
+.bottom-bar {
+  background: #111;
+  color: #fff;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-top: 3px solid #D9251D;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+.btn-nav {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #555;
+  padding: 15px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.btn-nav:hover {
+  background: #333;
+}
+
+.btn-nav.next {
+  background: #D9251D;
+  border-color: #D9251D;
+  width: 120px;
+}
+
+.btn-nav.next:hover {
+  background: #b71c1c;
+}
+
+.btn-nav.disabled {
+  background: #333;
+  border-color: #444;
+  color: #777;
+  cursor: not-allowed;
+}
+
+.booking-summary {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding: 0 30px;
+  gap: 20px;
+}
+
+.movie-poster {
+  height: 80px;
+  width: 55px;
+  object-fit: cover;
+  border: 1px solid #333;
+}
+
+.summary-details {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.col {
+  padding: 0 15px;
+  border-right: 1px dashed #444;
+}
+
+.col:last-child {
+  border-right: none;
+}
+
+.col p {
+  margin: 5px 0;
+  color: #ccc;
+  line-height: 1.4;
+}
+
+.col p strong {
+  color: #fff;
+  display: inline-block;
+  width: 90px;
+}
+
+.total-col {
+  text-align: right;
+  min-width: 150px;
+}
+
+.total-price {
+  color: #D9251D;
+  font-size: 22px;
+  margin: 5px 0 0 0;
+  font-weight: bold;
+}
+
+/* =========================
+   RESPONSIVE (ĐIỆN THOẠI)
+========================= */
+@media (max-width: 768px) {
+  .seat-content {
+    padding: 20px 10px 150px 10px;
+  }
+  
+  .seat-item {
+    width: 24px;
+    height: 24px;
+    font-size: 9px;
+  }
+  
+  .seat-item.sweetbox {
+    width: 32px;
+  }
+  
+  .bottom-bar {
+    height: auto;
+    flex-direction: column;
+    padding: 10px;
+  }
+  
+  .booking-summary {
+    width: 100%;
+    padding: 10px 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .summary-details {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .col {
+    border-right: none;
+    border-bottom: 1px dashed #444;
+    padding: 5px 0;
+  }
+  
+  .btn-nav {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+}
